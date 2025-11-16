@@ -1,0 +1,30 @@
+slaves {
+  // Long version
+  <%= @node_name %> {
+    type = "<%= @node_type %>"
+    name = "<%= @node_name %>"
+    description = "<%= @node_description %>"
+    remoteFS = "<%= @node_remoteFS %>"
+    executors = "<%= @node_executors %>"
+    mode = <%= @node_mode %>
+    labels = "<%= @node_labels %>"
+    retention = <%= @node_retention %>
+    // ssh slave specific values
+    host = "<%= @node_name %>"
+    port = <%= @node_port %>
+    credentialsId = "<%= @node_credentialsId %>"
+    jvmOptions = "<%= @node_jvmOptions %>"
+    javaPath = "<%= @node_javaPath %>"
+    prefixStartSlaveCmd = "<%= @node_prefixStartSlaveCmd %>"
+    suffixStartSlaveCmd = "<%= @node_suffixStartSlaveCmd %>"
+    launchTimeoutSeconds = <%= @node_launchTimeoutSeconds %>
+    maxNumRetries = <%= @node_maxNumRetries %>
+    retryWaitTime = <%= @node_retryWaitTime %>
+    <%if @node_env -%>
+    env {
+      <% @node_env.keys.sort.each do |param| -%><%= param %> = <%= @node_env[param] %>
+      <% end -%>
+    <% end -%>
+    }
+  }
+}
